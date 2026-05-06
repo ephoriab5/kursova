@@ -1,0 +1,1141 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Базові налаштування */
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #FDF0E4; /* Твій колір [cite: 51] */
+    min-width: 320px;
+    overflow-x: hidden;
+}
+html {
+    overflow-x: hidden;
+}
+
+.hero {
+    position: relative;
+    height: 100vh; /* Секція на весь екран */
+    background-image: url('images/header.jpg');
+    background-size: cover; 
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-nav nav {
+    display: flex;
+    gap: 10px; 
+    position: relative;
+    top: -15px;  /* Так само як у лого, щоб були на одному рівні */
+    left: -650px; /* Посуваємо лівіше до логотипа */
+}
+
+.hero-nav nav a {
+    font-family: 'Itim', sans-serif;
+    font-size: 14px;          /* Маленький розмір для елегантності */
+    font-weight: 300;         /* Тонкий шрифт */
+    letter-spacing: 0.15em;   /* Розтягуємо букви */
+    text-transform: uppercase; /* Робимо всі великими */
+    color: white;
+    text-decoration: none;
+}
+
+.hero-nav{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Стиль центрального тексту [cite: 40] */
+.hero-content {
+    max-width: 400px;
+    font-family: 'Itim', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    align-items: center;
+}
+
+/* Контейнер для LOG IN та кнопки */
+.auth {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    position: relative;
+    top: -12px;
+    right: -10px; 
+}
+
+/* Стиль LOG IN */
+.login {
+    font-family: 'Itim', cursive;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: white;
+    text-decoration: none;
+    top: -30px;
+}
+
+.description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.5); /* Щоб текст краще читався на фоні */
+}
+
+
+/* Кнопка по центру [cite: 21, 41] */
+.btn-outline {
+    font-family: 'Itim', cursive;
+    font-size: 16px;
+    color: #747474; /* Встановлено потрібний сірий колір [cite: 177, 178] */
+    background-color: white; /* Білий фон, щоб сірий текст був помітним  */
+    padding: 7px 25px; /* Збільшений розмір кнопки [cite: 167, 168] */
+    border: none; /* Прибрано рамку для чистого білого фону */
+    cursor: pointer
+}
+
+.btn-main {
+    font-family: 'Itim', cursive;
+    font-size: 16px;
+    color: #747474; /* Встановлено потрібний сірий колір [cite: 177, 178] */
+    background-color: #ffffff; /* Сірий фон для контрасту з білим текстом */
+    padding: 7px 20px; /* Збільшений розмір кнопки [cite: 167, 168] */
+    border: none; /* Прибрано рамку для чистого вигляду */
+    cursor: pointer;
+}
+
+
+.logo {
+    font-family: 'Italiana', serif;
+    font-size: 32px; /* Трохи збільшимо, бо цей шрифт витончений */
+    font-weight: 400; /* У Italiana зазвичай одна вага, і вона прекрасна */
+    letter-spacing: 0.05em;
+    color: white;
+    text-transform: none; /* Italiana сама по собі має гарні форми, можна лишити як є */
+    cursor: pointer;
+    position: relative; 
+    top: -15px;  /* Чим більше число (мінус), тим ВИЩЕ злітає лого */
+    left: -30px; /* Чим більше число (мінус), тим ЛІВІШЕ посувається лого */
+    text-decoration: none; /* Прибираємо підкреслення, якщо це посилання */
+    
+}
+
+.partners {
+    background-color: #FDF0E4; /* Твій колір фону */
+    padding: 20px 0;
+    overflow: hidden; /* Приховуємо те, що виходить за межі екрана */
+    text-align: center;
+}
+
+.partners-title {
+    font-family: 'Itim', serif;
+    font-size: 18px;
+    color: #747474;
+    margin-bottom: 40px;
+    top: -40px;
+}
+
+.logos-container {
+    display: flex;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.logos-slide {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* Відстань між логотипами */
+    animation: slide-right 25s linear infinite; /* Вічне гортання */
+}
+
+.logos-slide img {
+    height: 30px; /* Налаштуй висоту логотипів під себе */ 
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+
+/* МАГІЯ ВІЧНОГО ГОРТАННЯ ВПРАВО */
+@keyframes slide-right {
+    from {
+        transform: translateX(-45%); /* Починаємо з середини дубльованого списку */
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Основний контейнер для всієї секції */
+.offerings-section {
+    background-color: #FDF0E4; /* Твій кремовий фон */
+    padding: 35px 0;
+}
+
+.offerings-header {
+    border-top: 2px solid #1A1D23;  /* Твоя верхня лінія */
+    border-bottom: 2px solid #1A1D23; /* Твоя нижня лінія */
+    padding: 15px 0;
+    margin-bottom: 20px; /* Відступ до наступного великого заголовка */
+    text-align: center;
+    width: 100%;
+    margin: 0;
+    display: flex;      /* Додаємо flex */
+    justify-content: center;
+}
+
+/* Нова сітка для карток */
+.offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 рівні колонки */
+    text-align: center;
+    border-bottom: 2px solid #1A1D23;
+}
+
+/* Стиль кожної картки та роздільні лінії */
+.offering-card {
+    padding: 40px 20px;
+    border-right: 2px solid #1A1D23; /* Вертикальні лінії між картками */
+    
+}
+
+
+
+/* Текст та шрифти */
+.offering-card h3 {
+    font-family: 'Itim', sans-serif; /* Твій обраний шрифт */
+    font-size: 20px;
+    margin: 20px 0 15px 0;
+    color: #333;
+}
+
+.offering-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666;
+    max-width: 260px;
+    margin: 0 auto;
+}
+
+/* Контейнери для іконок */
+.offering-icon img {
+    height: 120px; /* Налаштуй розмір під свої картинки */
+    width: auto;
+}
+
+.lines-pattern {
+    width: 55%;          /* Ширина блоку з лініями (можна підправити) */
+    height: 30px;         /* Висота ліній */
+    margin: 0 auto;       /* Центрування блоку по горизонталі */
+    
+    /* Створення візерунка вертикальних ліній */
+    background: repeating-linear-gradient(
+        90deg,
+        #1A1D23,           /* Колір лінії */
+        #1A1D23 1px,       /* Товщина лінії */
+        transparent 1px,   /* Початок пустого простору */
+        transparent 8px    /* Крок між лініями */
+    );
+}
+
+.offerings-footer-line {
+    margin-top: 0px; /* Відступ у 20px як на фреймі */
+    border-top: 2px solid #1A1D23;
+    width: 100%;
+}
+
+.step-section {
+    background-color: #FDF0E4; /* Твій основний фон */
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    padding: 65px;
+}
+
+.step-flex {
+    display: flex;
+    align-items: center;    /* Вирівнювання тексту і фото по центру висоти */
+    justify-content: center; /* Збирає їх разом у центрі */
+    gap: 60px;              /* Фіксована відстань між ними */
+    max-width: 1200px;      /* Обмежуємо загальну ширину всього блоку */
+    width: 100%;
+    padding: 0 20px;        /* Відступи від країв екрана для мобілок */              /* Відстань між текстом і картинкою */
+}
+
+.step-content {
+    max-width: 500px;         /* Обмежуємо ширину тексту як на макеті */
+}
+
+.step-number {
+    font-family: 'Itim', sans-serif;
+    font-size: 18px;
+    color: #333;
+}
+
+.step-title {
+    font-family: 'Itim', sans-serif;
+    font-size: 36px;
+    color: #E0A070;           /* Акцентний оранжевий колір заголовка */
+    margin: 10px 0 20px 0;
+}
+
+.step-description {
+    font-family: 'Itim', sans-serif;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+/* Список у дві колонки */
+.step-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Робимо 2 стовпчики для чек-боксів */
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.step-features li {
+    font-family: 'Itim', sans-serif;
+    font-size: 13px;
+    padding-left: 7px;
+    position: relative;
+}
+
+/* Символ галочки перед пунктами */
+.step-features li::before {
+    content: '✔';
+    position: relative;
+    left: -5px;
+    color: #E0A070;
+    font-weight: bold;
+}
+
+.step-image {
+    flex: 1;
+}
+
+.step-image img {
+    width: 600px;
+    height: auto;
+}
+
+.WorkText {
+    font-family: 'Itim', sans-serif;
+    font-size: 20px;
+    color: #1A1D23;
+    font-weight: 300; 
+    text-align: center;
+    margin-top: -30px;    /* Піднімає текст вгору (від'ємне значення) */
+    margin-bottom: 50px;
+}
+
+.gallery {
+  background-color: #FDF0E4;
+  padding: 64px 16px;
+}
+
+.gallery__title {
+    font-family: 'Itim', sans-serif;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 14px;
+}
+
+.gallery__content {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Центрує все по вертикалі автоматично */
+  gap: 32px; /* Відстань між колонками */
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap; /* Для мобільних пристроїв */
+}
+
+.gallery__column {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Ефект зміщення без хардкодингу: 
+   Права колонка просто вирівнюється по низу контейнера */
+.gallery__column:last-of-type {
+  align-self: flex-end; 
+}
+
+/* Ліва колонка вирівнюється по верху */
+.gallery__column:first-of-type {
+  align-self: flex-start;
+}
+
+.gallery__card {
+  margin: 0;
+}
+
+.gallery__card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+.gallery__card figcaption {
+    font-family: 'Itim', sans-serif;
+  margin-top: 0.75rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+
+.gallery_text {
+    font-family: 'Itim', sans-serif;
+    flex: 0 1 150px; /* Текст займає лише необхідне місце */
+    text-align: center;
+    font-style: italic;
+    font-size: 1rem;
+    color: #747474;
+}
+
+.privilege {
+  padding: 60px 20px;
+  max-width: 1600px; /* Ширина всієї секції */
+  margin: 0 auto;    /* Центруємо секцію на сторінці */
+}
+
+.section-title {
+  font-family: 'Itim', sans-serif; /* Можна підібрати схожий шрифт */
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+/* Контейнер, який робить ряд */
+.privilege__grid {
+  display: flex;       /* Виставляє li в одну лінію */
+  gap: 15px;           /* Відстань між картками */
+  list-style: none;    /* Прибирає крапки списку */
+  justify-content: center; /* Центрує ряд, якщо екран дуже великий */
+}
+
+/* Кожна окрема картка */
+.privilege__item {
+  position: relative;
+  flex: 1;             /* Всі картки однакової ширини */
+  aspect-ratio: 2 / 3; /* Висота завжди в 1.5 раза більша за ширину */
+  overflow: hidden;    /* Щоб картинка не вилазила за рамки */
+}
+
+/* Налаштування самого зображення */
+.privilege__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* Картинка заповнює весь прямокутник без спотворень */
+  display: block;
+}
+
+
+
+.privilege__content {
+  /* МАГІЯ ТУТ: */
+position: absolute;
+  inset: 0; /* Те саме, що top/bottom/left/right: 0 */
+  z-index: 1;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px;       /* Відступ знизу (40px), щоб було місце як на макеті */
+  text-align: center;
+  
+}
+.privilege__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    /* Вирівнювання по центру, як на дизайні */
+    justify-content: flex-end; 
+    align-items: center;
+    padding: 110px 15px; /* Відступ знизу регулює висоту всієї групи тексту */
+    text-align: center;
+    
+    /* М'який градієнт знизу вгору для контрасту */
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+    color: white;
+}
+
+.privilege__title {
+    /* На дизайні Itim, але без капсу (Capitalize) */
+    font-family: 'Itim', sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    text-transform: none; /* ПРИБИРАЄМО КАПС, якщо він був */
+}
+
+.privilege__description {
+    /* Тонкий Instrument Serif */
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 400;
+    margin-bottom: 25px; /* Простір перед кнопкою */
+    max-width: 280px;    /* Обмежуємо ширину, щоб текст розбивався на рядки як на макеті */
+}
+
+.privilege__btn {
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 30px;
+    /* Біла напівпрозора рамка */
+    border: 1px solid rgba(255, 255, 255, 0.781);
+    /* Ефект "Скла": світлий напівпрозорий фон */
+    background-color: rgba(255, 255, 255, 0.884);
+    backdrop-filter: blur(3px); /* Розмиття картинки під кнопкою */
+    color: white;
+    font-family: sans-serif; /* Для кнопок краще чистий sans-serif */
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px; /* Розріджені літери як на дизайні */
+    text-transform: uppercase;
+    transition: background 0.3s ease;
+}
+
+/* Ефект при наведенні мишкою */
+.privilege__btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.mm {
+    font-family: 'Itim', sans-serif;
+    font-size: 24px;
+    color: #1A1D23;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.pp {
+    font-family: 'Itim', sans-serif;
+    font-size: 16px;
+    color: #747474;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px auto; /* Центруємо і додаємо відступ знизу */
+}
+
+.membership__grid {
+  display: flex;
+  justify-content: center;
+  gap: 500px; /* Великий простір між картками */
+  list-style: none;
+  padding: 50px;
+}
+
+.membership__card {
+  flex: 0 1 400px;
+  padding: 60px 40px;
+  border-radius: 60px; /* Ті самі закруглені кути */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #1A1D23; /* Рамка для білої картки */
+}
+
+/* Кольорові модифікатори */
+.membership__card--light {
+  background-color: transparent;
+  color: #1A1D23;
+}
+
+.membership__card--dark {
+  background-color: #1A1D23;
+  color: #FDF0E4;
+}
+
+.membership__title {
+  font-family: 'Itim', sans-serif;
+  font-size: 50px;
+  margin-bottom: 20px;
+  font-family: 'Itim', sans-serif;
+}
+
+.membership__description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  opacity: 0.8;
+  font-family: 'Itim', sans-serif;
+}
+
+.membership__price {
+  margin-bottom: 40px;
+}
+
+.membership__price-label {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.membership__price-value {
+  font-size: 2rem;
+  font-weight: bold;
+  font-family: 'Itim', sans-serif;
+}
+
+/* Список переваг */
+.membership__features {
+  text-align: left; /* Переваги зазвичай читаються краще зліва */
+  margin-bottom: 50px;
+  font-family: 'Itim', sans-serif;
+}
+
+.membership__features-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.membership__features-list li::before {
+  content: "•"; /* Свої маркери */
+  margin-right: 10px;
+}
+
+/* Кнопка внизу */
+.membership__btn {
+  padding: 12px 30px;
+  border: 1px solid currentColor; /* Колір рамки як у тексту */
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-top: auto; /* Штовхає кнопку в самий низ, якщо тексту мало */
+  font-family : 'Itim', sans-serif;
+}
+
+.footer {
+  background-color: #1a1c20; /* Темний фон */
+  color: #ffffff;
+  padding: 60px 20px 40px; /* Менші відступи, щоб футер був компактним */
+}
+
+.footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Колонки в ряд */
+.footer__columns {
+  display: flex;
+  justify-content: flex-start;
+  gap: 80px; /* Відстань між колонками */
+  margin-bottom: 80px; /* Простір до логотипа */
+}
+
+.footer__caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-transform: none;
+  font-family: 'Itim', sans-serif;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Itim', sans-serif;
+}
+
+.footer__list li {
+  font-size: 0.85rem;
+  line-height: 1.6; /* Компактна відстань між рядками */
+  margin-bottom: 5px;
+  font-family: 'Itim', sans-serif;
+}
+
+
+
+/* Логотип внизу */
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Тонка лінія розділення */
+  padding-top: 40px;
+}
+
+.footer__logo {
+    font-family: 'Italiana', serif;
+    font-size: 32px; /* Трохи збільшимо, бо цей шрифт витончений */
+    font-weight: 400; /* У Italiana зазвичай одна вага, і вона прекрасна */
+    letter-spacing: 0.05em;
+    color: white;
+    text-decoration: none; /* Прибираємо підкреслення, якщо це посилання */
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  font-family: "Italiana", serif;
+}
+
+/* Фонова підкладка з ефектом розмиття */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Більш м'яке затемнення */
+    backdrop-filter: blur(8px); /* Сильніше розмиття фону додає глибини */
+}
+
+/* Контейнер вікна */
+.modal-content {
+    background-color: #fdf5e6;
+    margin: 10% auto;
+    padding: 50px 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    border-radius: 2px; /* Майже гострі кути виглядають дорожче */
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Глибока м'яка тінь */
+}
+
+/* Заголовок (той самий modalTitle) */
+#modalTitle {
+    font-family: 'Italiana', serif;
+    font-size: 32px;
+    color: #1a1a1a;
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+/* Поля вводу */
+form input {
+    width: 100%;
+    padding: 15px 0; /* Тільки вертикальні падінги */
+    margin-bottom: 20px;
+    border: none;
+    border-bottom: 1px solid #d37d52; /* Лінія замість рамки */
+    background: transparent;
+    font-family: 'Itim', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+form input:focus {
+    border-bottom: 2px solid #1a1a1a; /* Акцент при натисканні */
+}
+
+/* Кнопка */
+#submitBtn {
+    margin-top: 20px;
+    background-color: #1a1a1a; /* Чорна кнопка виглядає преміальніше */
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-family: 'Itim', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#submitBtn:hover {
+    background-color: #d37d52; /* Твій оранжевий колір при наведенні */
+}
+
+/* Хрестик закриття */
+.close-modal {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    font-size: 24px;
+    color: #1a1a1a;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+}
+
+.close-modal:hover {
+    opacity: 1;
+}
+
+/* Щоб поля вводу не злипалися */
+.modal-content input {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Стиль для полів реєстрації, щоб вони плавно з'являлися */
+.registration-only {
+    transition: all 0.3s ease;
+}
+
+#modalDescription {
+    font-size: 16px;
+    color: #747474;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+
+
+/* Мобільні пристрої (до 375px) */
+@media (max-width: 375px) {
+    .hero-nav {
+        position: absolute; 
+        padding: 8px 10px;
+        left: 0;
+        top: 0;
+        justify-content: space-between;
+    }
+
+    
+    .hero-nav nav {
+        display: flex;
+        position: static;
+        flex-grow: 0; /* Не даємо розтягуватись на весь центр */
+        margin-left: -50px; /* Невеликий відступ від логотипа */
+        gap: 8px;
+    }
+
+    .hero-nav nav a {
+        font-size: 9px;
+        white-space: nowrap;
+        display: inline-block;
+    }
+
+   
+    .logo {
+        font-size: 14px;
+        position: static; /* Скидає твої top/left зміщення */
+        top: 0;
+        left: 0;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+
+    .auth {
+        display: flex;
+        position: static;
+        top: 0;
+        right: 0;
+        gap: 4px;
+        flex-shrink: 0;
+    }
+
+    .login, .btn-outline {
+        font-size: 8px;
+        padding: 2px 6px;
+    }
+
+    .description {
+        font-size: 14px;
+        padding: 0 10px;
+        max-width: 300px;
+    }
+
+    .offerings-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .offering-card {
+        padding: 12px 10px;
+        border-right: none;
+        border-bottom: 1px solid #1A1D23;
+        min-height: 0;
+    }
+
+    .offering-card h3 {
+        font-size: 16px;
+        margin: 12px 0 8px;
+    }
+
+    .offering-card p {
+        font-size: 12px;
+        line-height: 1.4;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .offering-icon img {
+        height: 80px;
+    }
+
+    .offering-card:last-child {
+        border-bottom: none;
+    }
+
+    .step-flex {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    
+    .step-content {
+        display: flex;
+        flex-direction: column;
+        order: 1; /* Весь блок контенту спочатку */
+    }
+
+    .step-number {
+        order: 1; /* Крок 2 - найперший */
+        margin-bottom: 5px;
+    }
+
+    .step-title {
+        order: 2; /* Заголовок - другий */
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+
+    
+    .step-image {
+        order: 2; /* Ставимо після заголовка */
+        width: 100%;
+        margin: 0 auto 20px auto;
+    }
+
+    .step-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    
+    .step-description {
+        width: 100%;       /* Займає весь доступний простір */
+        max-width: 100%;   /* Скасовуємо десктопне обмеження (наприклад, 400px) */
+        text-align: center; /* Текст по центру */
+        font-size: 14px;
+        line-height: 1.4;
+        margin: 0 auto 20px auto;
+        order: 3;
+    }
+
+    
+    .step-features {
+        order: 4;
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Центруємо список */
+    }
+
+    .step-features li {
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .privilege__grid {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important; 
+        gap: 15px !important;
+        padding: 20px !important;
+        list-style: none;
+        -webkit-overflow-scrolling: touch;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .privilege__item {
+        /* Встановлюємо однакову ширину для стабільності */
+        flex: 0 0 70% !important; 
+        min-width: 70% !important; 
+        height: 300px !important; /* Фіксована висота, щоб картки не були порожніми */
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important; /* Текст буде внизу на фоні картинки */
+        align-items: center;
+        position: relative;
+        margin: 0 !important;
+        border-radius: 8px;
+        overflow: hidden;
+        text-align: center; /* Текст по центру */
+    }
+
+    .privilege__item img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    .privilege__content {
+        padding: 15px !important;
+        background: rgba(0, 0, 0, 0.3); /* Легке затемнення, щоб текст було видно */
+        width: 100%;
+        box-sizing: border-box;
+        
+        
+    }
+
+    .privilege__title {
+        color: #fff !important;
+        font-size: 14px !important;
+        margin-bottom: 5px;
+    }
+
+    /* Ховаємо скроллбар, щоб дизайн був чистим */
+    .privilege__grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mm {
+        font-size: 24px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .pp {
+        font-size: 14px;
+        text-align: center;
+        padding: 0 20px;
+        line-height: 1.5;
+        margin-bottom: 30px;
+    }
+
+    .membership__grid {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+        padding: 0 20px;
+        list-style: none;
+        margin-bottom: 80px; /* Відступ до футера */
+    }
+
+    .membership__card {
+        width: 100%;
+        max-width: 320px;
+        padding: 30px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+
+    .membership__title {
+        font-size: 18px;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+    }
+
+    .membership__description {
+        font-size: 13px;
+        margin-bottom: 20px;
+        line-height: 1.4;
+    }
+
+    .membership__price {
+        margin-bottom: 20px;
+    }
+
+    .membership__price-value {
+        display: block;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .membership__features {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .membership__features-list {
+        list-style: none;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    .membership__features-list li {
+        margin-bottom: 8px;
+    }
+
+    .membership__btn {
+        display: inline-block;
+        width: 100%;
+        max-width: 240px;
+        padding: 12px 0;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 14px;
+        text-align: center;
+        border-radius: 4px;
+    }
+
+
+    .footer__container {
+        padding: 40px 20px; /* Додаємо відступи всередині, щоб текст не лип до країв екрана */
+    }
+
+    .footer__columns {
+        display: grid;
+        /* Робимо дві колонки однакової ширини */
+        grid-template-columns: 1fr 1fr; 
+        gap: 30px 20px; /* Відступ між рядками 30px, між колонками 20px */
+        align-items: start;
+    }
+
+    .footer__caption {
+        font-size: 14px; /* Трохи зменшуємо заголовки */
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .footer__list li {
+        font-size: 12px; /* Зменшуємо шрифт списку для мобілки */
+        margin-bottom: 8px;
+    }
+
+    /* Робимо логотип та копірайт по центру внизу */
+    .footer__bottom {
+        margin-top: 40px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 1440px) {
+    .hero-nav nav {
+        left: -420px;
+    }
+}

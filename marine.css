@@ -1,0 +1,542 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Базові налаштування */
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #FDF0E4; /* Твій колір [cite: 51] */
+}
+
+.header {
+  background-color: #ffffff;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999; /* Щоб був поверх усього контенту */
+}
+
+.header__container {
+  /* Замість 1200px ставимо 100%, щоб розтягнути на весь екран */
+  max-width: 100%; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Збільшуємо бокові відступи, щоб текст не торкався самих країв монітора */
+  padding: 0 40px; 
+  margin: 0 auto;
+
+}
+
+/* Цей блок тримає лого і меню разом зліва */
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Регулюй цей відступ, щоб меню було ближче або далі від лого */
+  left: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.header__nav-list {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.header__nav-list a {
+  text-decoration: none;
+  color: #85705D;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  font-family: 'Itim',serif
+}
+
+.header__logo {
+    font-family: 'Italiana', serif;
+    font-size: 32px; /* Трохи збільшимо, бо цей шрифт витончений */
+    font-weight: 450; /* У Italiana зазвичай одна вага, і вона прекрасна */
+    letter-spacing: 0.05em;
+    color: black;
+    text-decoration: none;
+}
+
+/* Кнопки справа */
+.header__auth {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-family: 'Itim',serif
+}
+
+/* Звертаємось напряму до посилань всередині блоку */
+.header__auth a {
+  color: #85705D;         /* Твій колір */
+  text-decoration: none;  /* Прибираємо підкреслення */
+  font-family: 'Itim',serif
+}
+
+/* Щоб при натисканні колір не змінювався на фіолетовий */
+.header__auth a:visited {
+  color: #85705D;
+}
+
+.header__btn-cta {
+  padding: 10px 24px;
+  border: 2px solid #85705D;
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 14px;
+  border-radius: 4px;
+}
+
+.hero-hotels {
+  padding: 120px 20px; /* Великі відступи зверху і знизу для "повітря" */
+  text-align: center;
+}
+
+.hero-hotels__container {
+  max-width: 900px;    /* Обмежуємо ширину, щоб текст став у блок, як на макеті */
+  margin: 0 auto;
+}
+
+.hero-hotels__title {
+  font-family: 'Itim', sans-serif;
+  font-size: 84px;     /* Масивний заголовок */
+  font-weight: 400;
+  color: #000000;
+  margin-bottom: 45px; /* Відступ до тексту */
+  line-height: 1.1;
+}
+
+.hero-hotels__text {
+  /* Тут краще використати Inter або Instrument Serif, як в описі раніше */
+  font-family: 'Inter', sans-serif; 
+  font-size: 20px;
+  line-height: 1.4;    /* Міжрядковий інтервал як на дизайні */
+  font-weight: 600;    /* Текст виглядає досить щільним */
+  color: #000000;
+  max-width: 820px;    /* Текст має бути трохи вужчим за заголовок */
+  margin: 0 auto;
+}
+
+.full-width-barcode {
+  width: 100%;
+  /* Суцільні лінії на всю ширину екрана */
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  margin: 50px 0;
+}
+
+.barcode-inner {
+  /* Обмежуємо ширину візерунка як у тексту (наприклад, 1400px) */
+  max-width: 1400px; 
+  height: 40px;
+  margin: 0 auto;
+  
+  /* Малюємо штрих-код тільки тут */
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1a1a1a,
+    #1a1a1a 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  
+  /* Додаємо вертикальні лінії по боках, щоб "закрити" штрих-код */
+  border-left: 1px solid #1a1a1a;
+  border-right: 1px solid #1a1a1a;
+}
+
+.unseen-section--full {
+  width: 100%;
+  height: 100vh; /* Робить секцію рівно на всю висоту екрана */
+  padding: 0;    /* Прибираємо внутрішні відступи, щоб фото торкалося країв */
+  margin-top: 20px; /* Відступ від попередньої секції (зроби більше/менше за бажанням) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.unseen-container {
+  position: relative;
+  width: 100%;
+  height: 100%; /* Заповнює всю висоту секції */
+  max-width: 100%; /* Якщо хочеш на весь екран по ширині теж */
+}
+
+.unseen-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Це важливо, щоб фото не розтягувалося, а обрізалося під екран */
+}
+
+/* Центрування тексту */
+.unseen-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(40px, 8vw, 90px); /* Адаптивний розмір шрифту */
+  text-align: center;
+  line-height: 1.1;
+  margin: 0;
+  text-transform: uppercase; /* Якщо хочеш великі літери як на дизайні */
+}
+
+.unseen-logo-bottom {
+  position: absolute;
+  bottom: 50px;
+  right: 60px;
+    font-family: 'Italiana', serif;
+    font-size: 32px; /* Трохи збільшимо, бо цей шрифт витончений */
+    font-weight: 400; /* У Italiana зазвичай одна вага, і вона прекрасна */
+    letter-spacing: 0.05em;
+    color: white;
+}
+
+.restricted-gates {
+  padding: 10px 20px;
+  text-align: center;
+}
+
+.restricted-gates__container {
+  max-width: 700px; /* Обмежуємо ширину, щоб текст не розтягувався в одну довгу лінію */
+  margin: 0 auto;
+}
+
+.restricted-gates__title {
+  font-family: 'Itim', serif;
+  font-size: 32px;
+  color: #D37D52; /* Твій оранжевий акцентний колір */
+  margin-bottom: 30px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.restricted-gates__text {
+  font-family: 'Itim', serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  font-weight: 600; /* Текст виглядає досить насиченим на макеті */
+  margin: 0;
+}
+
+.gallery-grid {
+  padding: 40px 20px; /* Невеликі відступи зверху і знизу */
+}
+
+.gallery-container {
+  max-width: 1400px; /* Ширина, як на всьому сайті */
+  margin: 0 auto;
+  display: flex;
+  gap: 40px; /* Відступ між картинками */
+  justify-content: space-between;
+}
+
+.gallery-item {
+  flex: 1;
+  position: relative; /* База для знаку питання */
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 500px; /* Фіксована висота, щоб вони були рівними, як на скріні */
+  object-fit: cover; /* Фото заповнює блок, не розтягуючись */
+  display: block;
+}
+
+.gallery-question {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Магія центрування */
+  
+  font-family: 'Inter', sans-serif;
+  font-size: 120px; /* Великий розмір як на дизайні */
+  font-weight: 700;
+  color: #ffffff;
+  pointer-events: none; /* Щоб знак не заважав клікати по картинці */
+  opacity: 0.9;
+}
+
+.membership {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.membership-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Оранжевий текст */
+.membership-text {
+  font-family: 'Itim', serif;
+  font-size: 28px;
+  color: #D37D52;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 40px;
+}
+
+/* Біла кнопка */
+.membership-btn {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #85705D;
+  padding: 18px 45px;
+  text-decoration: none;
+  font-family: 'Itim', serif;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 2px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Ефект при наведенні */
+.membership-btn:hover {
+  background-color: #fcfcfc;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+  background-color: #1a1c20; /* Темний фон */
+  color: #ffffff;
+  padding: 60px 20px 40px; /* Менші відступи, щоб футер був компактним */
+
+}
+
+.footer__container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Колонки в ряд */
+.footer__columns {
+  display: flex;
+  justify-content: flex-start;
+  gap: 80px; /* Відстань між колонками */
+  margin-bottom: 80px; /* Простір до логотипа */
+}
+
+.footer__caption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-transform: none;
+  font-family: 'Itim', sans-serif;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Itim', sans-serif;
+}
+
+.footer__list li {
+  font-size: 0.85rem;
+  line-height: 1.6; /* Компактна відстань між рядками */
+  margin-bottom: 5px;
+  font-family: 'Itim', sans-serif;
+}
+
+
+
+/* Логотип внизу */
+.footer__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Тонка лінія розділення */
+  padding-top: 40px;
+}
+
+.footer__logo {
+    font-family: 'Italiana', serif;
+    font-size: 32px; /* Трохи збільшимо, бо цей шрифт витончений */
+    font-weight: 400; /* У Italiana зазвичай одна вага, і вона прекрасна */
+    letter-spacing: 0.05em;
+    color: white;
+    text-decoration: none;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  font-family: "Itim", serif;
+}
+
+@media (max-width: 375px) {
+  .header__container {
+    padding: 0 15px; /* Зменшуємо відступи для мобілки */
+    max-width: 100%;
+    width: auto;
+  }
+
+
+  .header__nav-list {
+    gap: 5px; /* Зменшуємо відстань між пунктами меню для мобілки */
+    white-space: nowrap;
+    font-size: 10px;
+    flex-wrap: nowrap;
+    
+  }
+  
+  .header__nav-list a {
+    font-size: 8px; /* Зменшуємо шрифт для мобілки */
+  }
+
+  .header__logo {
+    font-size: 15px; /* Зменшуємо розмір логотипа для мобілки */
+    white-space: nowrap;
+  }
+
+  .header__auth {
+    gap: 15px; /* Зменшуємо відстань між кнопками для мобілки */
+    flex-wrap: nowrap;
+    max-width: 90% ;
+  }
+
+  .header {
+    background-color: #ffffff;
+    padding: 0px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 9999; /* Щоб був поверх усього контенту */
+    padding-top: 3px;    /* зменшуємо відступ зверху */
+    padding-bottom: 3px; /* зменшуємо відступ знизу */
+    min-height: auto;      /* прибираємо фіксовану мінімальну висоту, якщо вона є */
+    width: 100%;
+    max-width: 100vw;    /* Гарантує, що не буде ширше екрана */
+    box-sizing: border-box; /* Враховує бордери у ширину */
+    overflow: hidden;    /* Ховає те, що намагається вилізти */
+  }
+
+  .header__btn-cta {
+    font-size: 10px;
+    padding: 6px 9px;    /* Компактна кнопка */
+    white-space: nowrap;
+    border: 1px solid #85705D; /* Якщо є рамка */
+    text-decoration: none;
+  }
+
+  .hero-hotels {
+    padding: 80px 12px 40px;
+  }
+
+  .hero-hotels__title {
+    font-size: 28px;      /* суттєво менше, щоб влізло в екран */
+    line-height: 1.2;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .hero-hotels__text {
+    text-align: center; /* на мобільці центр виглядає краще */
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+
+/* 1. Прибираємо відступи у секції з акулами */
+  .unseen-section {
+    padding-top: 0;    /* Прибирає внутрішній відступ зверху */
+    margin-top: 0;     /* Прибирає зовнішній відступ зверху */
+    line-height: 0;               /* Вбиває мікро-відступи від рядкових елементів */
+  }
+
+  .unseen-container {
+    margin-top: 0;
+    padding-top: 0;
+    position: relative;
+  }
+
+  .unseen-bg {
+  display: block;
+  width: 90%;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  margin-left: auto;
+  margin-right: auto;
+  }
+  
+  .unseen-title {
+    font-size: 18px; /* Значно зменшуємо розмір заголовка для мобілки */
+    padding: 0 10px; /* Додаємо відступи з боків, щоб текст не лип до країв */
+  }
+
+  .unseen-logo-bottom {
+    font-size: 12px; /* Зменшуємо розмір логотипа для мобілки */
+    bottom: 20px;     /* Зменшуємо відступ від низу */
+    right: 25px;      /* Зменшуємо відступ від правого краю */
+  }
+
+
+  .gallery-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* відстань між картками */
+    padding: 0px 10px;
+  }
+
+  
+  .gallery-item {
+    position: relative;
+    width: 160px;      /* ширина картки */
+    height: 300px;     
+    
+  }
+
+  /* 3. Картинка всередині */
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* КЛЮЧОВА КОМАНДА: обрізає фото під висоту без деформації */
+    display: block;
+  }
+
+
+  .footer__container {
+    padding: 40px 20px; /* Додаємо відступи всередині, щоб текст не лип до країв екрана */
+    }
+
+  .footer__columns {
+    display: grid;
+    /* Робимо дві колонки однакової ширини */
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px 20px; /* Відступ між рядками 30px, між колонками 20px */
+    align-items: start;
+  }
+
+  .footer__caption {
+    font-size: 14px; /* Трохи зменшуємо заголовки */
+    margin-bottom: 15px;
+    line-height: 1.2;
+  }
+
+  .footer__list li {
+    font-size: 12px; /* Зменшуємо шрифт списку для мобілки */
+    margin-bottom: 8px;
+  }
+
+    /* Робимо логотип та копірайт по центру внизу */
+  .footer__bottom {
+    margin-top: 40px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    }
+}
+
